@@ -12,7 +12,9 @@ jobs:
 
         steps: 
             - name: Install Build Tools
-              run: sudo apt install git devscripts dkms debhelper coreutils
+              run: |
+                sudo apt-get update
+                sudo apt-get install -y git build-essential devscripts dkms debhelper coreutils dh-dkms
             - name: Checkout Repository
               uses: actions/checkout@v4
               with:
